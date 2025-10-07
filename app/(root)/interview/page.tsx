@@ -1,4 +1,5 @@
 import Agent from "@/components/Agent";
+import LogoutButton from "@/components/ui/LogoutButton";
 import { getCurrentUser } from "@/lib/actions/auth.action";
 
 const Page = async () => {
