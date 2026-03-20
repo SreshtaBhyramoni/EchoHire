@@ -13,6 +13,17 @@ interface Feedback {
   createdAt: string;
 }
 
+// interface Interview {
+//   id: string;
+//   role: string;
+//   level: string;
+//   questions: string[];
+//   techstack: string[];
+//   createdAt: string;
+//   userId: string;
+//   type: string;
+//   finalized: boolean;
+// }
 interface Interview {
   id: string;
   role: string;
@@ -23,6 +34,16 @@ interface Interview {
   userId: string;
   type: string;
   finalized: boolean;
+  totalScore?: number | null;
+  resumeText?: string;
+
+  conversation?: {
+    role: "user" | "assistant" | "system";
+    content: string;
+  }[];
+  completedAt?: any;
+  feedbackId?: string;
+  feedbackError?: string;
 }
 
 interface CreateFeedbackParams {
@@ -45,6 +66,8 @@ interface InterviewCardProps {
   type: string;
   techstack: string[];
   createdAt?: string;
+  totalScore?: number;
+  finalized?: boolean;
 }
 
 interface AgentProps {
@@ -54,6 +77,7 @@ interface AgentProps {
   feedbackId?: string;
   type: "generate" | "interview";
   questions?: string[];
+  resumeText?: string;
 }
 
 interface RouteParams {

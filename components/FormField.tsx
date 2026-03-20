@@ -29,14 +29,32 @@ const FormField = <T extends FieldValues>({
       name={name}
       render={({ field }) => (
         <FormItem>
-          <FormLabel className="label">{label}</FormLabel>
+          {/* <FormLabel className="label">{label}</FormLabel> */}
+          <FormLabel htmlFor={name} className="label">
+  {label}
+</FormLabel>
           <FormControl>
-            <Input
+            {/* <Input
               className="input"
               type={type}
               placeholder={placeholder}
               {...field}
-            />
+            /> */}
+            {/* <Input
+  id={name}
+  className="input"
+  type={type}
+  placeholder={placeholder}
+  {...field}
+/> */}
+<Input
+  id={name}
+  aria-describedby={`${name}-description`}
+  className="input"
+  type={type}
+  placeholder={placeholder}
+  {...field}
+/>
           </FormControl>
           <FormMessage />
         </FormItem>

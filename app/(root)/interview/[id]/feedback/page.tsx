@@ -21,6 +21,41 @@ const Feedback = async ({ params }: RouteParams) => {
     interviewId: id,
     userId: user?.id!,
   });
+  if (!feedback) {
+  return (
+    <section className="section-feedback">
+      <h1 className="text-4xl font-semibold mb-6">
+        Feedback on the Interview -{" "}
+        <span className="capitalize">{interview.role}</span> Interview
+      </h1>
+
+      <p className="text-lg text-red-400">
+        Feedback was not generated for this interview.
+      </p>
+
+      <div className="buttons mt-8">
+        <Button className="btn-secondary flex-1">
+          <Link href="/" className="flex w-full justify-center">
+            <p className="text-sm font-semibold text-primary-200 text-center">
+              Back to dashboard
+            </p>
+          </Link>
+        </Button>
+
+        <Button className="btn-primary flex-1">
+          <Link
+            href={`/interview/${id}`}
+            className="flex w-full justify-center"
+          >
+            <p className="text-sm font-semibold text-black text-center">
+              Retake Interview
+            </p>
+          </Link>
+        </Button>
+      </div>
+    </section>
+  );
+}
 
   return (
     <section className="section-feedback">
@@ -41,7 +76,7 @@ const Feedback = async ({ params }: RouteParams) => {
               <span className="text-primary-200 font-bold">
                 {feedback?.totalScore}
               </span>
-              /100
+              /5
             </p>
           </div>
 
@@ -49,15 +84,60 @@ const Feedback = async ({ params }: RouteParams) => {
           <div className="flex flex-row gap-2">
             <Image src="/calendar.svg" width={22} height={22} alt="calendar" />
             <p>
-              {feedback?.createdAt
-                ? dayjs(feedback.createdAt).format("MMM D, YYYY h:mm A")
-                : "N/A"}
+            {/* {feedback?.createdAt
+  ? dayjs(new Date(feedback.createdAt)).format("MMM D, YYYY h:mm A")
+  : "N/A"} */}
+  {feedback?.createdAt
+  ? dayjs(
+      typeof feedback.createdAt === "string"
+        ? new Date(feedback.createdAt)
+        : (feedback.createdAt as any).toDate()
+    ).format("MMM D, YYYY h:mm A")
+  : "N/A"}
             </p>
           </div>
         </div>
       </div>
 
       <hr />
+      <h2 className="mt-6">Interview Conversation</h2>
+
+{/* <div className="flex flex-col gap-3">
+  {interview?.conversation?.map((message: any, index: number) => (
+    <div
+      key={index}
+      className={`p-3 rounded-lg ${
+        message.role === "assistant"
+          ? "bg-gray-100"
+          : "bg-primary-100 text-white"
+      }`}
+    >
+      <p className="text-sm font-semibold capitalize">
+        {message.role}
+      </p>
+      <p>{message.content}</p>
+    </div>
+  ))}
+</div> */}
+<div className="flex flex-col gap-3">
+  {interview?.conversation?.map((message: any, index: number) => (
+    <div
+      key={index}
+      className={`p-4 rounded-lg ${
+        message.role === "assistant"
+          ? "bg-gray-800 text-white"
+          : "bg-primary-600 text-white"
+      }`}
+    >
+      <p className="text-xs font-semibold uppercase opacity-70 mb-1">
+        {message.role}
+      </p>
+      <p className="text-sm leading-relaxed">
+        {message.content}
+      </p>
+    </div>
+  ))}
+</div>
 
       <p>{feedback?.finalAssessment}</p>
 
@@ -67,7 +147,7 @@ const Feedback = async ({ params }: RouteParams) => {
         {feedback?.categoryScores?.map((category, index) => (
           <div key={index}>
             <p className="font-bold">
-              {index + 1}. {category.name} ({category.score}/100)
+             {index + 1}. {category.name} ({category.score}/5)
             </p>
             <p>{category.comment}</p>
           </div>

@@ -11,6 +11,8 @@ export default function LogoutButton() {
     await signOut();
     router.push("/sign-in");
   };
+  
+
 
   return <Button onClick={handleLogout}>Logout</Button>;
 }

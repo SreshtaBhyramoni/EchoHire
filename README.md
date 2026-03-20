@@ -564,7 +564,7 @@ prompt: `
         Transcript:
         ${formattedTranscript}
 
-        Please score the candidate from 0 to 100 in the following areas. Do not add categories other than the ones provided:
+        Please score the candidate from 0 to 5 in the following areas. Use whole numbers or decimals up to one decimal place. Do not add categories other than the ones provided:
         - **Communication Skills**: Clarity, articulation, structured responses.
         - **Technical Knowledge**: Understanding of key concepts for the role.
         - **Problem-Solving**: Ability to analyze problems and propose solutions.
@@ -598,7 +598,7 @@ system:
               <span className="text-primary-200 font-bold">
                 {feedback?.totalScore}
               </span>
-              /100
+              /5
             </p>
           </div>
 
@@ -622,7 +622,7 @@ system:
         {feedback?.categoryScores?.map((category, index) => (
           <div key={index}>
             <p className="font-bold">
-              {index + 1}. {category.name} ({category.score}/100)
+              {index + 1}. {category.name} ({category.score}/5)
             </p>
             <p>{category.comment}</p>
           </div>
